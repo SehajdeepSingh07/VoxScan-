@@ -1,0 +1,195 @@
+/* ==========================================================================
+   GLOBAL BACKGROUND CANVAS (100vw x 100vh) + TRANSPARENT WEBSITE CONTENT
+   ========================================================================== */
+
+:root {
+  --bg-color: #111216;
+  --text-color: #e5e2e1;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background-color: #111216;
+  color: #e5e2e1;
+  font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip; /* Clean support for CSS position: sticky */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide scrollbars for pure cinematic view */
+::-webkit-scrollbar {
+  display: none;
+}
+html {
+  scrollbar-width: none;
+}
+
+.app-main {
+  position: relative;
+  width: 100%;
+  background-color: transparent !important;
+}
+
+/* GLOBAL FIXED BACKGROUND CANVAS (Direct Child of Root, z-index: 0) */
+#animation-canvas {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  display: block !important;
+}
+
+/* Website Content Wrapper (z-index: 10) */
+.website-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  background: transparent !important;
+}
+
+/* Page 1 Opaque Hero Section (z-index: 20) */
+.page1-container {
+  position: relative;
+  z-index: 20;
+  background-color: #111216;
+}
+
+/* Section 2 Animation Container (250vh Height) */
+.animation-section {
+  position: relative;
+  width: 100%;
+  height: 250vh;
+  background-color: transparent !important;
+}
+
+/* Sticky Viewport Container (100vh) */
+.animation-sticky {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent !important;
+  z-index: 10;
+}
+
+/* Page 2 Foreground Layer (z-index: 10, Transparent Background) */
+.page2-overlay-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 10;
+  background: transparent !important;
+}
+
+/* Glassmorphic Sidebar, Header, and Card Translucency */
+.vox-sidebar-glass {
+  background: rgba(18, 19, 24, 0.65) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+}
+
+.vox-header-glass {
+  background: rgba(18, 19, 24, 0.65) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+}
+
+.vox-card-glass {
+  background: rgba(28, 29, 36, 0.7) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+.vox-hero-card-glass {
+  background: rgba(18, 19, 24, 0.65) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+.glow-effect {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(226, 226, 226, 0.05) 0%, rgba(19, 19, 19, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.top-light-highlight {
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+.glow-hover:hover {
+  box-shadow: 0 0 15px rgba(0, 219, 233, 0.2);
+  border-color: rgba(0, 219, 233, 0.5);
+}
+
+/* Minimal Preloader Overlay */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background-color: #0e0e0e;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.preloader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-text {
+  font-size: 12px;
+  letter-spacing: 4px;
+  font-weight: 500;
+  color: #00dbe9;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+}
+
+.loader-bar-bg {
+  width: 200px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.loader-bar-fill {
+  height: 100%;
+  background: #00dbe9;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 10px rgba(0, 219, 233, 0.5);
+}
